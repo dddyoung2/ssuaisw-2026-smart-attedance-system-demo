@@ -30,14 +30,14 @@ cd ssuaisw-2026-smart-attedance-system-demo
 
 ### 2. 가중치 다운로드
 
-원본 저장소의 Releases에서 파일 2개를 받아 아래 폴더에 넣습니다. 로그인은 필요 없습니다.
+이 저장소의 [Releases](https://github.com/dddyoung2/ssuaisw-2026-smart-attedance-system-demo/releases/tag/weights-v1.0.0)에서 파일 2개를 받아 아래 폴더에 넣습니다. 로그인은 필요 없습니다.
 
 | 역할 | 파일 (누르면 다운로드) | 크기 | 넣을 폴더 |
 |---|---|---|---|
-| 얼굴 검출 (RetinaFace) | [Resnet50_Final.pth](https://github.com/dddyoung2/ssuaisw-2026-smart-attedance-system/releases/download/det-v1.0.0/Resnet50_Final.pth) | 약 104MB | `src/backend/engines/retinaface/weight/` |
-| 얼굴 인식 (AdaFace) | [adaface_weight_fined.pt](https://github.com/dddyoung2/ssuaisw-2026-smart-attedance-system/releases/download/AdaFace_weights_v1.0.0/adaface_weight_fined.pt) | 약 249MB | `src/backend/engines/adaface/weight/` |
+| 얼굴 검출 (RetinaFace) | [Resnet50_Final.pth](https://github.com/dddyoung2/ssuaisw-2026-smart-attedance-system-demo/releases/download/weights-v1.0.0/Resnet50_Final.pth) | 약 104MB | `src/backend/engines/retinaface/weight/` |
+| 얼굴 인식 (AdaFace) | [adaface_weight.pt](https://github.com/dddyoung2/ssuaisw-2026-smart-attedance-system-demo/releases/download/weights-v1.0.0/adaface_weight.pt) | 약 249MB | `src/backend/engines/adaface/weight/` |
 
-**얼굴 인식 파일은 이름을 `adaface_weight.pt`로 바꿔야 합니다.**
+파일 이름은 바꾸지 않고 그대로 둡니다. 이름이 다르면 서버가 가중치를 찾지 못합니다.
 
 ### 3. 가상환경과 의존성 설치
 
