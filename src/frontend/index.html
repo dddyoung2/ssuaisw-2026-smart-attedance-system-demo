@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>얼굴 인식 출결 데모</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/attendance.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/camera.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+
+    <!-- ===== 왼쪽: 편의성 기능 ===== -->
+    <aside class="tools" aria-label="편의성 기능">
+      <h2>편의성 기능</h2>
+
+      <section class="tool">
+        <h3>1. 시드 초기화</h3>
+        <p class="tool-desc">학생 8명을 노이즈 사진으로 채우고 출결 기록을 지워요. 올린 앵커 사진도 지워져요.</p>
+        <button class="btn full small" type="button" id="seedBtn">시드 초기화</button>
+        <p class="tool-msg" id="seedMsg" role="status"></p>
+      </section>
+
+      <section class="tool">
+        <h3>2. 앵커 사진 업로드</h3>
+        <p class="tool-desc">얼굴이 한 명만 정면으로 나온 사진을 골라 주세요. (jpg, png)</p>
+        <label for="anchorFile">사진</label>
+        <input type="file" id="anchorFile" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+        <label for="anchorStudent">바꿀 학생</label>
+        <select id="anchorStudent"></select>
+        <p class="tool-note">※ 같은 사람의 사진은 학생 한 명에게만 넣어 주세요. 여러 명에게 넣으면 한 명만 출석으로 처리돼요.
+          다른 학생에게 넣고 싶으면 [시드 초기화] 후 다시 넣어 주세요.</p>
+        <button class="btn full small" type="button" id="anchorBtn" disabled>적용</button>
+        <p class="tool-msg" id="anchorMsg" role="status"></p>
+      </section>
+
+      <section class="tool">
+        <h3>임베딩</h3>
+        <p class="tool-desc">[촬영]을 누르면 자동으로 계산해요.</p>
+        <p class="tool-msg tall" id="embedMsg" role="status"></p>
+      </section>
+    </aside>
+
+    <!-- ===== 가운데: 메인 화면 ===== -->
+    <main class="main">
+      <div class="main-head">
+        <h1>얼굴 인식 출결</h1>
+        <button class="btn outline small" type="button" id="resetBtn" hidden>출결 초기화</button>
+      </div>
+      <p class="lecture-info" id="lectureInfo">수업 정보를 불러오는 중…</p>
+
+      <div class="camera-box">
+        <video id="video" autoplay playsinline muted></video>
+        <!-- 실시간 얼굴 탐지 박스 (미리보기). 촬영 사진에는 들어가지 않는다 -->
+        <canvas class="overlay" id="overlay" aria-hidden="true"></canvas>
+        <div class="camera-msg" id="cameraMsg">카메라 연결 중…</div>
+        <span class="face-badge" id="faceBadge" role="status"></span>
+        <div class="flash" id="flash"></div>
+      </div>
+
+      <button class="btn full" type="button" id="shootBtn" disabled>촬영</button>
+      <p class="shoot-info" id="shootInfo" role="status"></p>
+
+      <section>
+        <h2>출결 현황</h2>
+        <div class="summary">
+          <div><strong id="total">0</strong><span>전체</span></div>
+          <div><strong id="presentCnt">0</strong><span>출석</span></div>
+          <div><strong id="absentCnt">0</strong><span>결석</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>번호</th><th>학번</th><th>이름</th><th class="status">출결</th></tr>
+            </thead>
+            <tbody id="studentList"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="shotSection" hidden>
+        <h2>촬영 결과</h2>
+        <p class="sub shot-hint">초록 박스는 인식된 수강생(학번), 빨간 박스는 인식되지 않은 얼굴이에요. 누르면 크게 볼 수 있어요.</p>
+        <a id="shotLink" class="shot-link" target="_blank" rel="noopener"><img id="shotImg" alt="얼굴에 박스를 친 촬영 사진"></a>
+
+        <!-- 위 사진에서 수강생과 매칭되지 않은 얼굴만 모아 보여 준다 -->
+        <h2 class="unmatched-title">인식되지 않은 얼굴 <span class="count-tag" id="unmatchedCnt"></span></h2>
+        <p class="sub shot-hint">수강생 명단과 매칭되지 않은 얼굴이에요. 수강생이 아닌 사람이거나, 인식에 실패한 학생일 수 있어요.</p>
+        <div id="unmatchedList"></div>
+      </section>
+
+      <!-- 캡처용. 크기는 촬영할 때 카메라의 실제 해상도로 맞춘다 (camera.js) -->
+      <canvas id="canvas" hidden></canvas>
+    </main>
+  </div>
+</body>
+</html>
