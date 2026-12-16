@@ -1,0 +1,52 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# local-data
+*.csv
+*.xlsx
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# dataset: 사진·특징 벡터·라벨 전부 제외, 설명(README)만 추적
+dataset/*
+!dataset/README.md
+
+# 실험 로컬 전용
+.cache/
+
+# 모델·특징 벡터 파일
+*.pt
+*.pth
+*.onnx
+*.npy
+*.npz
+*.safetensors
+
+# 기타
+.DS_Store
+~$*
+
+# 백엔드 데이터: 얼굴 사진·임베딩이 든 DB (개인정보, 절대 커밋 금지)
+src/backend/data/
+*.db
+*.sqlite3
+
+src/backend/engines/retinaface/test/input-img/*
+src/backend/engines/retinaface/test/output-img/*
+!src/backend/engines/retinaface/test/**/.gitkeep
+
+# 가상환경 (venv 이름도 제외)
+venv/
+
+# 테스트 캐시
+.pytest_cache/
+/src/backend/engines/retinaface/test/imigration_test.py
